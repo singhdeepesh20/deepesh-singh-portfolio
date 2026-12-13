@@ -14,7 +14,7 @@ const DESCRIPTION =
   "Deepesh Singh — AI Engineer and aspiring Forward Deployed Engineer. Builds evidence-grounded AI systems end to end: document pipelines, hybrid RAG, secure FastAPI backends and evaluation.";
 
 export const viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#07090a",
 };
 
 export const metadata = {
@@ -46,7 +46,7 @@ const jsonLd = {
 };
 
 // Runs before paint so the stored theme never flashes.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')`;
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }) {
   return (

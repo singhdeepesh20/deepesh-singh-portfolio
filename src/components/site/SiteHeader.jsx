@@ -17,7 +17,7 @@ const LINKS = [
 function ThemeToggle() {
   const [theme, setTheme] = useState(null);
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
   }, []);
   const next = theme === "dark" ? "light" : "dark";
   return (
@@ -26,7 +26,8 @@ function ThemeToggle() {
       className="icon-btn"
       aria-label={theme ? `Switch to ${next} theme` : "Toggle theme"}
       onClick={() => {
-        document.documentElement.dataset.theme = next;
+        if (next === "light") document.documentElement.dataset.theme = "light";
+        else delete document.documentElement.dataset.theme;
         try { localStorage.setItem("theme", next); } catch {}
         setTheme(next);
       }}
