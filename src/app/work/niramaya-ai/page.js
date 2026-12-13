@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiArrowRight, FiGithub } from "react-icons/fi";
 import Shell from "@/components/site/Shell";
-import ArchitectureDiagram from "@/components/site/ArchitectureDiagram";
+import Arch3D from "@/components/three/Arch3D";
 import Toc from "@/components/site/Toc";
 import RequestTracer from "@/components/site/RequestTracer";
 import { DEBUGGING } from "@/lib/evidence";
@@ -182,7 +182,7 @@ export default function NiramayaCaseStudy() {
           </Section>
           <Section id="architecture" n={7} title="Architecture.">
             <p>Select a component to see its responsibility and the files that implement it. Dashed components are optional: the system keeps working without them.</p>
-            <div style={{ marginTop: 20 }}><ArchitectureDiagram initial="pg" /></div>
+            <div style={{ marginTop: 20 }}><Arch3D initial="pg" /></div>
             <h3>Trace a request</h3>
             <p>Step through what actually happens, in order, for the two core requests.</p>
             <RequestTracer />

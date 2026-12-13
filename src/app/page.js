@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { FiArrowRight, FiArrowUpRight, FiClock, FiFileText, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight, FiArrowUpRight, FiClock, FiFileText, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
 import Shell from "@/components/site/Shell";
-import ArchitectureDiagram from "@/components/site/ArchitectureDiagram";
 import CopyEmail from "@/components/site/CopyEmail";
 import FdeStepper from "@/components/site/FdeStepper";
 import Status from "@/components/site/Status";
-import SystemStack from "@/components/site/SystemStack";
+import HeroCanvas from "@/components/three/HeroCanvas";
+import Arch3D from "@/components/three/Arch3D";
+import RagStory from "@/components/site/RagStory";
+import ProductShowcase from "@/components/site/ProductShowcase";
 import { PROFILE, resumeLink } from "@/lib/profile";
 import { INTRO, NIRAMAYA_REPO, PROOF_STATS, PROTOTYPES, VERIFICATION, tree, src } from "@/lib/content";
 import { AI_CAPABILITIES, DECISION_LOG, FDE_PROJECT, GAPS, KNOWLEDGE } from "@/lib/evidence";
@@ -31,33 +33,46 @@ export default function Home() {
 
   return (
     <Shell>
-      {/* ───────── Hero: identity in five seconds ───────── */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-meta">
-              {PROFILE.availability && <span className="chip"><span className="pulse-dot" aria-hidden="true" />{PROFILE.availability}</span>}
-              <span className="chip"><FiMapPin aria-hidden="true" />{PROFILE.location}</span>
-            </div>
-            <p className="eyebrow" style={{ marginBottom: 14 }}>Deepesh Singh · AI Engineer · Forward Deployed Engineer</p>
-            <h1 id="hero-title">I build AI systems that <span className="serif-em">solve real problems.</span></h1>
-            <p className="hero-lead">I take ambiguous problems, design the system, build the backend and integrations, and show the evidence that it works.</p>
-            <div className="hero-ctas">
-              <Link className="btn btn-primary" href="/work/niramaya-ai">Flagship: Niramaya AI <FiArrowRight aria-hidden="true" /></Link>
-              <Link className="btn" href="/recruiters">Recruiter quick view</Link>
-            </div>
-            <div className="hero-links">
-              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" />GitHub</a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" />LinkedIn</a>
-              <a href={`mailto:${PROFILE.email}`}><FiMail aria-hidden="true" />Email</a>
-              <a href={resume.href} {...(resume.download ? { download: true } : {})}><FiFileText aria-hidden="true" />{resume.label}</a>
-            </div>
-            <p className="hero-intro" style={{ marginTop: 28 }}>{INTRO}</p>
+      {/* ───────── Hero: cinematic stage ───────── */}
+      <section className="stage" aria-labelledby="hero-title">
+        <HeroCanvas />
+        <div className="stage-vignette" aria-hidden="true" />
+        <div className="container stage-content">
+          <div className="hero-meta">
+            {PROFILE.availability && <span className="chip"><span className="pulse-dot" aria-hidden="true" />{PROFILE.availability}</span>}
+            <span className="chip"><FiMapPin aria-hidden="true" />{PROFILE.location}</span>
           </div>
-          <SystemStack />
+          <p className="stage-name">Deepesh Singh</p>
+          <h1 id="hero-title" className="stage-title">
+            <span className="line"><span>I build AI systems</span></span>
+            <span className="line"><span className="serif-em">that solve real problems.</span></span>
+          </h1>
+          <p className="stage-role">AI Engineer <span aria-hidden="true">·</span> Forward Deployed Engineer</p>
+          <p className="stage-lead">I take ambiguous problems, design the system, build the backend and integrations, and show the evidence that it works.</p>
+          <div className="hero-ctas">
+            <Link className="btn btn-primary btn-lg" href="#work" data-magnetic>Explore my work <FiArrowRight aria-hidden="true" /></Link>
+            <Link className="btn btn-lg btn-ghost" href="#contact" data-magnetic>Get in touch</Link>
+          </div>
+          <div className="hero-links">
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" />GitHub</a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" />LinkedIn</a>
+            <a href={`mailto:${PROFILE.email}`}><FiMail aria-hidden="true" />Email</a>
+            <a href={resume.href} {...(resume.download ? { download: true } : {})}><FiFileText aria-hidden="true" />{resume.label}</a>
+            <Link href="/recruiters">Recruiter quick view →</Link>
+          </div>
         </div>
+        <a className="scroll-cue" href="#intro" aria-label="Scroll to introduction"><FiArrowDown aria-hidden="true" /></a>
+      </section>
+
+      {/* ───────── Intro + verified proof ───────── */}
+      <section className="section intro" id="intro" aria-labelledby="intro-title">
         <div className="container">
-          <div className="featured-strip">
+          <div className="intro-grid" data-reveal>
+            <p className="eyebrow"><b>Who I am</b></p>
+            <h2 className="sr-only" id="intro-title">Introduction</h2>
+            <p className="intro-text">{INTRO}</p>
+          </div>
+          <div className="featured-strip" data-reveal>
             <div className="featured-strip-top">
               <div>
                 <strong>Verified evidence · Niramaya AI</strong>
@@ -81,24 +96,24 @@ export default function Home() {
       {/* ───────── Review paths ───────── */}
       <section className="section" id="review" aria-labelledby="review-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <p className="eyebrow"><b>00</b> Reviewing this portfolio</p>
             <h2 className="section-title" id="review-title">Pick the depth you have time for.</h2>
           </div>
-          <div className="paths">
-            <Link className="path" href="/recruiters">
+          <div className="paths" data-reveal data-reveal-stagger>
+            <Link data-tilt="4" className="path" href="/recruiters">
               <span className="path-time"><FiClock aria-hidden="true" />30 seconds</span>
               <h3>Who, what, and how to reach me</h3>
               <ul><li>Identity and target roles</li><li>Strongest project</li><li>Capabilities with status</li><li>Résumé and contact</li></ul>
               <span className="text-link">Recruiter view <FiArrowRight aria-hidden="true" /></span>
             </Link>
-            <Link className="path" href="/work/niramaya-ai">
+            <Link data-tilt="4" className="path" href="/work/niramaya-ai">
               <span className="path-time"><FiClock aria-hidden="true" />2 minutes</span>
               <h3>What I built and how it works</h3>
               <ul><li>Problem and product</li><li>Interactive architecture</li><li>Key decisions and trade-offs</li><li>Verified results</li></ul>
               <span className="text-link">Niramaya case study <FiArrowRight aria-hidden="true" /></span>
             </Link>
-            <Link className="path" href="/evidence">
+            <Link data-tilt="4" className="path" href="/evidence">
               <span className="path-time"><FiClock aria-hidden="true" />5+ minutes</span>
               <h3>Evidence against the hiring bar</h3>
               <ul><li>FDE and AI-engineering matrices</li><li>Code, tests, real bug fixes</li><li>Decision log with risks</li><li>Gap analysis and plan</li></ul>
@@ -111,13 +126,13 @@ export default function Home() {
       {/* ───────── Flagship ───────── */}
       <section className="section" id="work" aria-labelledby="work-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <p className="eyebrow"><b>01</b> Flagship project</p>
             <h2 className="section-title" id="work-title">One system, built end to end.</h2>
             <p className="section-lead">Niramaya is where I practise the whole job: scoping, backend, retrieval, security, testing and documentation. 286 commits, sole author, Jun–Nov 2026.</p>
           </div>
 
-          <article className="project" aria-labelledby="niramaya-title">
+          <article className="project" aria-labelledby="niramaya-title" data-reveal>
             <div className="project-head">
               <div>
                 <span className="status status-neutral">Engineering prototype · not yet deployed publicly</span>
@@ -142,7 +157,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div className="project-diagram"><ArchitectureDiagram /></div>
+            <div className="project-diagram"><ProductShowcase /></div>
           </article>
 
           <div className="prototypes">
@@ -160,11 +175,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────── Architecture in 3D ───────── */}
+      <section className="section" id="architecture" aria-labelledby="arch-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>02</b> Inside the system</p>
+            <h2 className="section-title" id="arch-title">Niramaya&apos;s architecture, in space.</h2>
+            <p className="section-lead">Eight real components. Pick any one to see what it owns and the files that implement it, or play a flow to watch a request travel through the system.</p>
+          </div>
+          <Arch3D />
+        </div>
+      </section>
+
+      {/* ───────── RAG story ───────── */}
+      <section className="section section-flush" id="pipeline" aria-labelledby="rag-title">
+        <div className="container">
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>03</b> The RAG pipeline</p>
+            <h2 className="section-title" id="rag-title">How a report becomes a cited answer.</h2>
+            <p className="section-lead">Scroll through the six stages. The parameters are Niramaya&apos;s real defaults.</p>
+          </div>
+        </div>
+        <RagStory />
+      </section>
+
       {/* ───────── FDE ───────── */}
       <section className="section" id="fde" aria-labelledby="fde-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>02</b> Forward Deployed Engineering</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>04</b> Forward Deployed Engineering</p>
             <h2 className="section-title" id="fde-title">From ambiguous problems to working AI systems.</h2>
             <p className="section-lead">The ten stages of an FDE engagement, each shown with what I actually did on Niramaya. Stages marked <span className="step-flag" style={{ display: "inline-block" }} aria-label="amber dot" /> say plainly where I haven&apos;t yet worked with a real customer.</p>
           </div>
@@ -182,12 +221,12 @@ export default function Home() {
       {/* ───────── AI engineering ───────── */}
       <section className="section" id="ai" aria-labelledby="ai-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>03</b> AI Engineering</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>05</b> AI Engineering</p>
             <h2 className="section-title" id="ai-title">Engineering reliable AI applications.</h2>
             <p className="section-lead">For each capability: what it means, where I used it, how I built it, the evidence, and what I learned. Open any card.</p>
           </div>
-          <div className="ai-grid">
+          <div className="ai-grid" data-reveal data-reveal-stagger>
             {AI_CAPABILITIES.map((c) => (
               <details className="ai-card" key={c.title}>
                 <summary>
@@ -210,13 +249,13 @@ export default function Home() {
       {/* ───────── Decisions ───────── */}
       <section className="section" id="decisions" aria-labelledby="dec-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>04</b> Engineering decision log</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>06</b> Engineering decision log</p>
             <h2 className="section-title" id="dec-title">How I make decisions, and what they cost.</h2>
           </div>
-          <div className="principles">
+          <div className="principles decision-cards" data-reveal data-reveal-stagger>
             {DECISION_LOG.slice(0, 6).map((d, i) => (
-              <Link className="principle" key={d.id} href={`/decisions#${d.id}`}>
+              <Link data-tilt="3" className="principle" key={d.id} href={`/decisions#${d.id}`}>
                 <span className="mono">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{d.title}</h3>
                 <p>{d.choice}</p>
@@ -231,12 +270,12 @@ export default function Home() {
       {/* ───────── Proof ───────── */}
       <section className="section" id="proof" aria-labelledby="proof-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>05</b> Technical proof</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>07</b> Technical proof</p>
             <h2 className="section-title" id="proof-title">Verify it yourself.</h2>
             <p className="section-lead">Every number states what was measured, how, and its scope. No stars, users or benchmarks I don&apos;t have.</p>
           </div>
-          <div className="proof-grid">
+          <div className="proof-grid" data-reveal data-reveal-stagger>
             <div className="card">
               <h3>Automated tests: 93 passed</h3>
               <dl className="kv" style={{ marginTop: 12, fontSize: 14 }}>
@@ -268,8 +307,8 @@ export default function Home() {
       {/* ───────── Knowledge ───────── */}
       <section className="section" id="knowledge" aria-labelledby="kn-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>06</b> Engineering depth</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>08</b> Engineering depth</p>
             <h2 className="section-title" id="kn-title">Fundamentals, shown where I used them.</h2>
             <p className="section-lead">Only areas with code or writing behind them are marked demonstrated.</p>
           </div>
@@ -288,11 +327,11 @@ export default function Home() {
       {/* ───────── Gaps ───────── */}
       <section className="section" id="gaps" aria-labelledby="gaps-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>07</b> What I&apos;m building next</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>09</b> What I&apos;m building next</p>
             <h2 className="section-title" id="gaps-title">My top gaps, and the plan to close them.</h2>
           </div>
-          <div className="gaps-list">
+          <div className="gaps-list" data-reveal data-reveal-stagger>
             {GAPS.slice(0, 3).map((g) => (
               <div className="gap-card" key={g.gap}>
                 <span className="gap-num">{g.priority}</span>
@@ -314,8 +353,8 @@ export default function Home() {
       {/* ───────── Notes ───────── */}
       <section className="section" id="notes" aria-labelledby="notes-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow"><b>08</b> Engineering notes</p>
+          <div className="section-head" data-reveal>
+            <p className="eyebrow"><b>10</b> Engineering notes</p>
             <h2 className="section-title" id="notes-title">Writing it down is how I check I understand it.</h2>
           </div>
           <div className="notes-list">
@@ -333,10 +372,10 @@ export default function Home() {
       {/* ───────── Contact ───────── */}
       <section className="contact" id="contact" aria-labelledby="contact-title">
         <div className="container">
-          <p className="eyebrow"><b>09</b> Contact</p>
+          <p className="eyebrow"><b>11</b> Contact</p>
           <h2 id="contact-title" style={{ marginTop: 16 }}>Have a real problem <span className="serif-em">worth solving?</span></h2>
           <p className="contact-lead">I&apos;m looking for Forward Deployed Engineering and AI Engineering internships: teams where I can take a messy, real problem, build the system, and stay accountable for whether it works.</p>
-          <div className="contact-grid">
+          <div className="contact-grid" data-reveal data-reveal-stagger>
             <div className="contact-card">
               <span className="mono">Email · fastest</span>
               <a href={`mailto:${PROFILE.email}`}><strong><FiMail aria-hidden="true" />{PROFILE.email}</strong></a>
