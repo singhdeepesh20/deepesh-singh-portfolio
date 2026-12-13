@@ -1,63 +1,63 @@
 import "./globals.css";
-import TrackVisit from "@/components/TrackVisit";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import TrackVisit from "@/components/TrackVisit";
+import { PROFILE } from "@/lib/profile";
+import { SITE_URL } from "@/lib/site";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "";
-const METADATA_BASE = BASE || "http://localhost:3000";
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500"] });
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap", style: ["italic"], weight: ["400"] });
 
-export const viewport = { themeColor: "#08090b" };
+const BASE = SITE_URL;
+const DESCRIPTION =
+  "Deepesh Singh — AI Engineer and aspiring Forward Deployed Engineer. Builds evidence-grounded AI systems end to end: document pipelines, hybrid RAG, secure FastAPI backends and evaluation.";
+
+export const viewport = {
+  themeColor: "#ffffff",
+};
 
 export const metadata = {
-  metadataBase: new URL(METADATA_BASE),
-  title: { default: "Deepesh Singh — AI Product Engineer", template: "%s — Deepesh Singh" },
-  description: "Deepesh Singh is a Robotics Engineering student exploring generative AI, retrieval systems, agentic architectures, and reliable backend infrastructure.",
-  keywords: ["AI Product Engineer", "Generative AI", "RAG", "Agentic AI", "Backend Engineering", "Robotics"],
-  authors: [{ name: "Deepesh Singh" }],
-  creator: "Deepesh Singh",
+  metadataBase: new URL(BASE),
+  title: { default: "Deepesh Singh — AI Engineer & Forward Deployed Engineer", template: "%s — Deepesh Singh" },
+  description: DESCRIPTION,
+  keywords: ["AI Engineer", "Forward Deployed Engineer", "RAG", "FastAPI", "PostgreSQL", "Qdrant", "AI systems", "Deepesh Singh"],
+  authors: [{ name: PROFILE.name, url: PROFILE.github }],
+  creator: PROFILE.name,
   ...(BASE ? { alternates: { canonical: BASE } } : {}),
-  openGraph: { type: "website", locale: "en_US", ...(BASE ? { url: BASE } : {}), siteName: "Deepesh Singh — AI Product Engineer", title: "Deepesh Singh | AI Product Engineer", description: "Explore the engineering work, AI systems, RAG architectures, and projects of Deepesh Singh.", images: ["/social-card.svg"] },
-  twitter: { card: "summary_large_image", title: "Deepesh Singh | AI Product Engineer", description: "Explore the engineering work, AI systems, RAG architectures, and projects of Deepesh Singh.", images: ["/social-card.svg"] },
+  openGraph: { type: "website", locale: "en_US", ...(BASE ? { url: BASE } : {}), siteName: "Deepesh Singh", title: "Deepesh Singh — I build AI systems that solve real problems", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Deepesh Singh — AI Engineer & FDE", description: DESCRIPTION },
   robots: { index: true, follow: true },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION, other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : {} } }
+    : {}),
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Deepesh Singh",
+  name: PROFILE.name,
   ...(BASE ? { url: BASE } : {}),
-  jobTitle: "AI Product Engineer",
-  description: "Robotics Engineering student interested in generative AI, retrieval systems, agentic architectures, and backend engineering.",
-  knowsAbout: ["Generative AI", "Retrieval-Augmented Generation", "Agentic AI", "Backend Engineering", "Distributed Systems", "Robotics"],
+  jobTitle: "AI Engineer",
+  description: DESCRIPTION,
+  sameAs: [PROFILE.github, PROFILE.linkedin],
+  alumniOf: { "@type": "EducationalOrganization", name: "B.Tech, Robotics & Automation Engineering" },
+  knowsAbout: ["Retrieval-Augmented Generation", "FastAPI", "PostgreSQL", "Vector search", "AI systems", "Robotics"],
 };
+
+// Runs before paint so the stored theme never flashes.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* ── Resource hints ── */}
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://ip-api.com" />
-
-        {/* ── Structured Data for Google + AI bots ── */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-
-        {/* ── LLMs.txt discovery (AI chatbot standard) ── */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site info" />
-
-        {/* ── Google Search Console verification ── */}
-        {process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION && (
-          <meta name="google-site-verification" content={process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION} />
-        )}
-
-        {/* ── Bing Webmaster Tools verification ── */}
-        {process.env.NEXT_PUBLIC_BING_VERIFICATION && (
-          <meta name="msvalidate.01" content={process.env.NEXT_PUBLIC_BING_VERIFICATION} />
-        )}
       </head>
       <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <TrackVisit />
         {children}
         {process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true" && <Analytics />}
