@@ -1,19 +1,19 @@
 export const PORTFOLIO_KNOWLEDGE = [
   {
     title: "About Deepesh Singh",
-    path: "/#about",
+    path: "/",
     keywords: ["deepesh", "about", "robotics", "student", "education", "career", "internship", "intern", "role", "seeking", "study", "studying", "where", "college", "university"],
-    text: "Deepesh Singh is studying B.Tech in Robotics and is interested in building intelligent software products. The portfolio does not specify his university. He is seeking AI Engineering and AI Backend Engineering internship opportunities. His interests include RAG, AI agents, backend architecture, and reliable AI systems.",
+    text: "Deepesh Singh is studying B.Tech in Robotics and is interested in building intelligent software products. The portfolio does not specify his university. He is seeking AI Engineering and Forward Deployed Engineering internship opportunities. His interests include RAG, AI agents, backend architecture, and reliable AI systems.",
   },
   {
     title: "Niramaya AI project",
-    path: "/projects/niramaya-ai",
+    path: "/work/niramaya-ai",
     keywords: ["niramaya", "project", "healthcare", "medical", "documents", "reports", "health", "flagship"],
     text: "Niramaya AI is a medical document management and retrieval project. Its public repository contains document processing and retrieval code intended to help organize scattered medical reports into searchable health records. No live deployment, clinical validation, user outcomes, or performance benchmarks are claimed.",
   },
   {
     title: "Niramaya AI RAG architecture",
-    path: "/projects/niramaya-ai#architecture",
+    path: "/work/niramaya-ai#architecture",
     keywords: ["rag", "retrieval", "architecture", "qdrant", "embedding", "chunking", "vector", "search", "postgresql", "fastapi", "pipeline"],
     text: "The Niramaya AI repository includes FastAPI routes, PostgreSQL records, page-aware chunking, embeddings, optional Qdrant vector candidates, lexical retrieval, and owner checks in PostgreSQL. Retrieval quality has not been benchmarked, and external services are not verified as running.",
   },
@@ -34,6 +34,12 @@ export const PORTFOLIO_KNOWLEDGE = [
     path: "/#contact",
     keywords: ["contact", "email", "linkedin", "github", "reach", "connect"],
     text: "Deepesh can be contacted at mr.deepesh.singh00@gmail.com. GitHub: https://github.com/singhdeepesh20. LinkedIn: https://linkedin.com/in/contactdeepesh.",
+  },
+  {
+    title: "Testing and verification",
+    path: "/#proof",
+    keywords: ["test", "tests", "tested", "testing", "pytest", "ci", "verified", "verification", "quality", "evaluation", "benchmark", "metrics"],
+    text: "On 14 Dec 2026 the Niramaya AI backend suite ran locally with 93 tests passing and ruff reporting no issues. Tests cover cross-user isolation, prompt injection in evidence, JWT and CSRF hardening, file-signature validation and idempotent indexing. CI also applies all migrations to PostgreSQL 16 and verifies row-level security. Retrieval quality, answer faithfulness and latency have not been benchmarked yet.",
   },
   {
     title: "Document processing journal",
