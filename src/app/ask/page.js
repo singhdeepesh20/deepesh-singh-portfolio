@@ -1,8 +1,24 @@
-import Link from "next/link";
+import Shell from "@/components/site/Shell";
 import ChatAssistant from "./ChatAssistant";
 
-export const metadata = { title: "Ask My Portfolio | AI Assistant", description: "Ask questions about Deepesh Singh's verified portfolio, projects, and engineering interests." };
+export const metadata = {
+  title: "Ask my portfolio",
+  description: "A small retrieval-grounded assistant that answers questions about Deepesh Singh's projects using curated portfolio notes, with sources.",
+  alternates: { canonical: "/ask" },
+};
 
 export default function AskPage() {
-  return <main className="journal-page ask-page"><nav><Link href="/">← Back to portfolio</Link><Link href="/projects/niramaya-ai">Niramaya AI case study ↗</Link></nav><header><p className="eyebrow">AI PORTFOLIO ASSISTANT <span>·</span> RETRIEVAL GROUNDED</p><h1>Ask my<br />portfolio.</h1><p className="journal-deck">A focused assistant for questions about my work and engineering interests. Answers use curated public portfolio material, with an optional server side model.</p></header><ChatAssistant /><p className="assistant-config-note">Answers are limited to verified portfolio information. Local portfolio retrieval works without credentials; model and Qdrant settings, when configured, remain server-side.</p></main>;
+  return (
+    <Shell>
+      <div className="container">
+        <div className="ask-shell">
+          <p className="eyebrow">Retrieval-grounded assistant</p>
+          <h1 style={{ marginTop: 14 }}>Ask my portfolio.</h1>
+          <p className="deck">Questions are matched against curated notes about my work and answered with their sources. With server credentials it can also use embeddings, Qdrant and an LLM; without them it falls back to local keyword retrieval — the same &ldquo;degrade, don&apos;t fail&rdquo; pattern as Niramaya.</p>
+          <ChatAssistant />
+          <p className="ask-note">Rate-limited, size-limited, and restricted to portfolio content. It won&apos;t answer from general knowledge.</p>
+        </div>
+      </div>
+    </Shell>
+  );
 }
