@@ -1,16 +1,16 @@
-# Deepesh Singh — AI Product Engineer
+# Deepesh Singh — AI Engineer & Forward Deployed Engineer
 
-Deepesh Singh is a B.Tech Robotics student seeking AI Engineering and AI Backend Engineering internships for 2027. His interests include RAG, AI agents, and reliable backend systems.
+Deepesh Singh is a B.Tech Robotics student (Robotics & Automation Engineering, third year, India) seeking AI Engineering and Forward Deployed Engineering internships for 2027. His interests include RAG, AI agents, and reliable backend systems.
 
 ## Portfolio
 
-Built with Next.js and React. The site includes a project case study, an interactive engineering capability map, technical journal notes, and a portfolio assistant limited to curated public information.
+Built with Next.js and React. The site includes a project case study, an interactive architecture diagram, an evidence-linked capability section, technical journal notes, and a portfolio assistant limited to curated public information.
 
 ## Project
 
-Niramaya AI is a medical document processing and retrieval project. Its repository includes a Next.js frontend, FastAPI backend, PostgreSQL data models, document extraction, chunking, and hybrid retrieval code. Deployment, external service operation, clinical validation, and retrieval quality are unverified.
+Niramaya AI is a medical document processing and retrieval project. Its repository includes a Next.js frontend, FastAPI backend, PostgreSQL data models, document extraction, chunking, and hybrid retrieval code. On 14 Dec 2026 its backend test suite ran locally with 93 tests passing. Deployment, external service operation, clinical validation, and retrieval quality are unverified.
 
-Case study: /projects/niramaya-ai
+Case study: /work/niramaya-ai
 Source: https://github.com/singhdeepesh20/Niramaya-AI
 
 ## Contact
@@ -18,3 +18,9 @@ Source: https://github.com/singhdeepesh20/Niramaya-AI
 Email: mr.deepesh.singh00@gmail.com
 GitHub: https://github.com/singhdeepesh20
 LinkedIn: https://linkedin.com/in/contactdeepesh
+
+## Recruiter and evidence pages
+
+Recruiter quick view: /recruiters
+Evidence matrix (FDE and AI Engineer tracks) and skill-gap analysis: /evidence
+Engineering decision log: /decisions

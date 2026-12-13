@@ -10,7 +10,7 @@ This portfolio uses Next.js App Router and React. It includes a reusable project
 
 Niramaya AI is a medical document processing and retrieval project. The public repository includes a Next.js frontend, FastAPI backend, PostgreSQL models and migrations, document processing, chunking, embeddings, and optional Qdrant retrieval. The portfolio case study separates repository implementation from unverified runtime services.
 
-Case study: /projects/niramaya-ai
+Case study: /work/niramaya-ai
 Source: https://github.com/singhdeepesh20/Niramaya-AI
 
 No live deployment, clinical validation, measured user outcomes, or retrieval benchmark results are claimed.
