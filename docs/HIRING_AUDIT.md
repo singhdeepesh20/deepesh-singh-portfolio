@@ -59,3 +59,27 @@ All claims come from `src/lib/content.js` and `src/lib/evidence.js`.
 1. Replace `public/resume.pdf`, then set `PROFILE.resume = "/resume.pdf"`.
 2. Read every sentence in `src/lib/evidence.js` and change anything you wouldn't say in an interview.
 3. Start gap #1 (evaluation harness). It upgrades three statuses at once.
+
+## Cinematic 3D layer (added 14 Dec 2026)
+
+**What was added**
+
+- Hero: a Three.js neural lattice (3 nested shells, instanced metallic nodes, links, travelling pulses, particle field). The pointer eases the camera and enlarges nearby nodes; scroll pulls the camera back.
+- Architecture: a 3D explorer of Niramaya's 8 real components, with HTML labels you can tab to and "Upload" / "Ask" flows that follow real request paths.
+- RAG pipeline: a six-stage, scroll-pinned story with snapping (GSAP ScrollTrigger), built from Niramaya's real parameters. Report data is synthetic and labelled.
+- Product: an illustrative interface matching the real API fields, labelled as synthetic.
+- Micro-interactions: section reveals, magnetic CTAs, subtle tilt (fine pointers only).
+
+**Performance design**
+
+- Three.js (~143 KB gz) and GSAP (~19 KB gz) load lazily. Homepage first-load JS is 359 KB against a 338 KB framework baseline.
+- The scene starts during idle time after first paint and pauses when offscreen or the tab is hidden.
+- Quality tiers (high / balanced / low) set node and particle counts, pixel ratio, antialiasing and environment lighting.
+- Pixel ratio steps down automatically if frames run slow.
+- Phones use the low tier, the 2D architecture diagram and static RAG panels.
+- No WebGL: a static SVG lattice and the 2D diagram.
+- Reduced motion: one static frame, no reveals, no pinning.
+
+**Test hooks:** `?quality=high|balanced|low`, `?nowebgl`, `?motion=reduce`.
+
+**Not verified:** frame rate on real mid-range phones and live animation timing. The test browser pane was hidden, which throttles `requestAnimationFrame`. Check on real devices before sharing widely.
