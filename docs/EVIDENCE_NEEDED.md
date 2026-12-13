@@ -1,5 +1,14 @@
 # Evidence needed before expanding public claims
 
+All public claims live in `src/lib/content.js` and `src/app/work/niramaya-ai/page.js`. Each links to the file that supports it.
+
+## Owner to-do before sharing widely
+
+- Replace `public/resume.pdf` (currently a placeholder) and set `PROFILE.resume` in `src/lib/profile.js` to `"/resume.pdf"`.
+- Confirm the public email in `src/lib/profile.js` and the availability sentence are current.
+- Confirm the evidence tiers in `SKILL_GROUPS` (`src/lib/content.js`) match what you can discuss in interviews.
+- Add a screenshot or short recording of Niramaya running on synthetic data.
+
 The portfolio currently presents Niramaya AI as a repository-grounded project. Its case study reports implementation details visible in the public source and documentation, and labels deployment or service behavior as unverified.
 
 ## Evidence still missing
@@ -9,7 +18,7 @@ The portfolio currently presents Niramaya AI as a repository-grounded project. I
 - **Measured quality:** a labelled question, expected answer, and source dataset; retrieval/answer metrics; and reproducible evaluation artifacts. Keep evaluation results off the public site until this evidence exists.
 - **User or clinical evidence:** user research, workflow outcomes, clinical review, or validation. No user impact or clinical effectiveness claim is currently supported.
 - **Performance evidence:** production environment, representative workload, latency and resource measurements, and dated Lighthouse results.
-- **Verification artifacts:** a successful current CI run and a recorded Niramaya test run. Tests exist in that repository but were not run as part of this portfolio review.
+- **Verification artifacts:** a successful current CI run on GitHub. The backend suite *was* run locally on 14 Dec 2026 (`python -m pytest -q` → 93 passed; `ruff check app tests` → clean; Python 3.12, locked `requirements-dev.txt`). Re-run and update `VERIFICATION` in `src/lib/content.js` when the repository changes.
 - **Visual proof:** screenshots or a short recording from a verified running Niramaya deployment, if one exists.
 
 ## Current CI note
