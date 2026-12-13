@@ -9,7 +9,7 @@ const WINDOW_MS = 60_000;
 const MAX_REQUEST_BYTES = 4_000;
 const MAX_QUESTION_LENGTH = 1_000;
 const MAX_CONTEXT_CHUNKS = 5;
-const ALLOWED_CITATIONS = new Set(["/", "/about", "/projects/niramaya-ai", "/projects/niramaya-ai#architecture", "/work/niramaya-ai", "/journal/document-processing", "/journal/user-scoped-retrieval"]);
+const ALLOWED_CITATIONS = new Set(["/", "/#skills", "/#contact", "/#proof", "/work/niramaya-ai", "/journal", "/journal/document-processing", "/journal/user-scoped-retrieval"]);
 
 function limited(ip) {
   const now = Date.now();

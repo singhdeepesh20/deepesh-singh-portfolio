@@ -1,1 +1,5 @@
-export { default, metadata } from "@/app/work/niramaya-ai/page";
+import { permanentRedirect } from "next/navigation";
+
+export default function Page() {
+  permanentRedirect("/work/niramaya-ai");
+}
