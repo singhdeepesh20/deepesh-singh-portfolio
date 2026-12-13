@@ -1,5 +1,6 @@
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
+import MotionLayer from "./MotionLayer";
 
 export default function Shell({ children }) {
   return (
@@ -7,6 +8,7 @@ export default function Shell({ children }) {
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
+      <MotionLayer />
     </>
   );
 }
